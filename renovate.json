@@ -1,0 +1,52 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Generato da Regia dalla politica di Renovate (criticità media). Le modifiche si fanno in Regia: questo file si riallinea con una pull request.",
+  "extends": [
+    "config:recommended"
+  ],
+  "timezone": "Europe/Rome",
+  "schedule": [
+    "after 10pm every weekday",
+    "before 5am every weekday"
+  ],
+  "minimumReleaseAge": "7 days",
+  "internalChecksFilter": "strict",
+  "prConcurrentLimit": 5,
+  "automerge": false,
+  "dependencyDashboard": true,
+  "packageRules": [
+    {
+      "description": "Le nuove versioni principali (major) aspettano che una persona le chieda e non si uniscono mai da sole.",
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "automerge": false,
+      "dependencyDashboardApproval": true
+    },
+    {
+      "description": "Correzioni e versioni minori in una sola pull request.",
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "groupName": "aggiornamenti non major"
+    },
+    {
+      "description": "Le correzioni (patch) si uniscono da sole se i controlli passano; mai le versioni 0.x.",
+      "matchUpdateTypes": [
+        "patch"
+      ],
+      "matchCurrentVersion": "!/^0/",
+      "automerge": true
+    },
+    {
+      "description": "Il robot non tocca override e resolutions: forzare una dipendenza indiretta è una correzione da giudicare in Regia.",
+      "matchDepTypes": [
+        "overrides",
+        "resolutions",
+        "pnpm.overrides"
+      ],
+      "enabled": false
+    }
+  ]
+}
