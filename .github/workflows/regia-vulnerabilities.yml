@@ -1,0 +1,34 @@
+name: Vulnerabilities (Regia)
+
+# SBOM and vulnerability scan of the published image, sent to Regia (the reusable workflow is in
+# ivseb/regia-pipeline): when a release is published (the image is already on ghcr.io by then),
+# every week for the version in production (new CVEs appear after the release), and when Regia
+# asks for it («Rilancia l'analisi»: Regia starts this workflow with its GitHub App and the inputs
+# below).
+on:
+  release:
+    types: [published]
+  schedule:
+    - cron: "23 6 * * 1"
+  workflow_dispatch:
+    inputs:
+      regia_operation: { type: string, required: false }
+      cve: { type: string, required: false }
+      package: { type: string, required: false }
+      fix_branch: { type: string, required: false }
+      environment: { type: string, required: false }
+
+permissions:
+  contents: read
+
+jobs:
+  vulnerabilities:
+    uses: ivseb/regia-pipeline/.github/workflows/vulnerabilita.yml@v1.1
+    with:
+      service: traffic-twin
+      regia-url: https://mytrack.sbhouse.it
+      image: ghcr.io/ivseb/traffic-twin
+      version: ${{ github.event_name == 'release' && github.event.release.tag_name || '' }}
+      regia-operation: ${{ inputs.regia_operation }}
+    secrets:
+      regia-token: ${{ secrets.REGIA_TOKEN }}
