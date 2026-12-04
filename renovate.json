@@ -13,7 +13,9 @@
   "internalChecksFilter": "strict",
   "prConcurrentLimit": 5,
   "automerge": false,
-  "dependencyDashboard": true,
+  "dependencyDashboard": {
+    "enabled": true
+  },
   "packageRules": [
     {
       "description": "Le nuove versioni principali (major) aspettano che una persona le chieda e non si uniscono mai da sole.",
